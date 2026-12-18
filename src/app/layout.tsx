@@ -19,6 +19,8 @@ const bodyFont = localFont({
 
 const displayFont = localFont({ src: "../../public/fonts/Gelasio-Regular.ttf", display: "swap", variable: "--font-editorial" });
 
+const HOME_OG_IMAGE = `${SITE_URL}${assetUrl(DEFAULT_OG_IMAGE)}`;
+
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
@@ -66,16 +68,18 @@ export const metadata: Metadata = {
   ],
   openGraph: {
     type: "website",
-    url: SITE_URL,
+    url: `${SITE_URL}/`,
     siteName: SITE_NAME,
     title: SITE_TITLE,
     description: SITE_DESCRIPTION,
     images: [
       {
-        url: DEFAULT_OG_IMAGE,
+        url: HOME_OG_IMAGE,
+        secureUrl: HOME_OG_IMAGE,
         width: 1200,
         height: 630,
-        alt: "EverySpend app preview",
+        type: "image/jpeg",
+        alt: "EverySpend — Your spending, balances and savings in one calm place",
       },
     ],
   },
@@ -83,7 +87,12 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: SITE_TITLE,
     description: SITE_DESCRIPTION,
-    images: [DEFAULT_OG_IMAGE],
+    images: [
+      {
+        url: HOME_OG_IMAGE,
+        alt: "EverySpend — Your spending, balances and savings in one calm place",
+      },
+    ],
   },
 };
 

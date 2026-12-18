@@ -17,7 +17,7 @@ export const SITE_URL = (
   process.env.NEXT_PUBLIC_SITE_URL ?? sharedConfig.siteUrl
 ).replace(/\/$/, "");
 
-export const DEFAULT_OG_IMAGE = "/opengraph-image";
+export const DEFAULT_OG_IMAGE = "/images/og-home.jpg";
 
 export function assetUrl(file: string) {
   return `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}${file}`;
