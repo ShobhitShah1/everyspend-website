@@ -4,8 +4,8 @@
   "description": "An Android expense tracker with manual entry and optional on-device SMS import.",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#e9e9e7",
-  "theme_color": "#e9e9e7",
+  "background_color": "#08090A",
+  "theme_color": "#08090A",
   "icons": [
     {
       "src": "icons/icon-192.png",

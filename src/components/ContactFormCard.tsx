@@ -98,14 +98,15 @@ export function ContactFormCard() {
   };
 
   return (
-    <div className="contact-form">
-      <div className="contact-form-heading"><span className="document-eyebrow">Let’s talk</span><h2>Send us a note.</h2><p>Choose a subject and tell us what’s on your mind.</p></div>
-      <form className="space-y-6" onSubmit={handleSubmit}>
-        <div className="grid gap-5 sm:grid-cols-2">
-          <label className="flex flex-col gap-2 text-sm">
-            <span className="text-xs font-semibold uppercase tracking-[0.12em] text-[var(--text-secondary)]">
-              Name
-            </span>
+    <div className="open-form">
+      <div className="contact-form-heading">
+        <h2>Send a message</h2>
+        <p>Tell us what’s on your mind.</p>
+      </div>
+      <form className="editorial-form" onSubmit={handleSubmit}>
+        <div className="form-grid-two">
+          <label className="form-field">
+            <span className="field-label">Name</span>
             <input
               required
               type="text"
@@ -115,13 +116,11 @@ export function ContactFormCard() {
               onChange={updateField("name")}
               disabled={isSubmitting}
               placeholder="Your name"
-              className="h-11 w-full rounded-xl border border-[var(--border)] bg-[var(--bg-main)] px-3 text-[var(--text-primary)] outline-none transition-colors focus:border-[var(--primary)] disabled:opacity-70"
+              className="form-line"
             />
           </label>
-          <label className="flex flex-col gap-2 text-sm">
-            <span className="text-xs font-semibold uppercase tracking-[0.12em] text-[var(--text-secondary)]">
-              Email
-            </span>
+          <label className="form-field">
+            <span className="field-label">Email</span>
             <input
               required
               type="email"
@@ -131,16 +130,14 @@ export function ContactFormCard() {
               onChange={updateField("email")}
               disabled={isSubmitting}
               placeholder="you@email.com"
-              className="h-11 w-full rounded-xl border border-[var(--border)] bg-[var(--bg-main)] px-3 text-[var(--text-primary)] outline-none transition-colors focus:border-[var(--primary)] disabled:opacity-70"
+              className="form-line"
             />
           </label>
         </div>
 
-        <div className="grid gap-5 sm:grid-cols-2">
-          <label className="flex flex-col gap-2 text-sm">
-            <span className="text-xs font-semibold uppercase tracking-[0.12em] text-[var(--text-secondary)]">
-              Subject
-            </span>
+        <div className="form-grid-two">
+          <label className="form-field">
+            <span className="field-label">Subject</span>
             <input
               required
               type="text"
@@ -148,11 +145,11 @@ export function ContactFormCard() {
               onChange={updateField("subject")}
               disabled={isSubmitting}
               placeholder="How can we help?"
-              className="h-11 w-full rounded-xl border border-[var(--border)] bg-[var(--bg-main)] px-3 text-[var(--text-primary)] outline-none transition-colors focus:border-[var(--primary)] disabled:opacity-70"
+              className="form-line"
             />
           </label>
-          <label className="flex flex-col gap-2 text-sm">
-            <span className="text-xs font-semibold uppercase tracking-[0.12em] text-[var(--text-secondary)]">
+          <label className="form-field">
+            <span className="field-label">
               Topic <span className="field-optional">(optional)</span>
             </span>
             <input
@@ -161,22 +158,21 @@ export function ContactFormCard() {
               onChange={updateField("topic")}
               disabled={isSubmitting}
               placeholder="Support, feedback, bug, etc."
-              className="h-11 w-full rounded-xl border border-[var(--border)] bg-[var(--bg-main)] px-3 text-[var(--text-primary)] outline-none transition-colors focus:border-[var(--primary)] disabled:opacity-70"
+              className="form-line"
             />
           </label>
         </div>
 
-        <label className="flex flex-col gap-2 text-sm">
-          <span className="text-xs font-semibold uppercase tracking-[0.12em] text-[var(--text-secondary)]">
-            Message
-          </span>
+        <label className="form-field">
+          <span className="field-label">Message</span>
           <textarea
             required
+            rows={4}
             value={form.message}
             onChange={updateField("message")}
             disabled={isSubmitting}
             placeholder="Write your message..."
-            className="min-h-36 w-full resize-y rounded-xl border border-[var(--border)] bg-[var(--bg-main)] px-3 py-2 text-[var(--text-primary)] outline-none transition-colors focus:border-[var(--primary)] disabled:opacity-70"
+            className="form-line form-line-area"
           />
         </label>
 
@@ -190,10 +186,9 @@ export function ContactFormCard() {
 
         {submitState.tone !== "idle" && (
           <p
-            role="status" className={`text-xs font-medium ${
-              submitState.tone === "success"
-                ? "text-[var(--success)]"
-                : "text-[var(--danger)]"
+            role="status"
+            className={`form-status ${
+              submitState.tone === "success" ? "is-success" : "is-error"
             }`}
           >
             {submitState.message}

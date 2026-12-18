@@ -1,33 +1,55 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowLeft } from "lucide-react";
 import { ContactFormCard } from "@/components/ContactFormCard";
-import { Footer } from "@/components/Footer";
-import { ThemeToggle } from "@/components/ThemeToggle";
+import { SupportShell } from "@/components/SupportShell";
 import { CONTACT_EMAIL } from "@/lib/site";
-export const metadata: Metadata = { title: "Contact", description: "Contact EverySpend with questions, feedback, or support requests.", alternates: { canonical: "/contact" } };
+
+export const metadata: Metadata = {
+  title: "Contact",
+  description: "Contact EverySpend with questions, feedback, or support requests.",
+  alternates: { canonical: "/contact" },
+};
+
 export default function ContactPage() {
-  return <><main id="main-content" className="document-page support-page">
-    <div className="document-topbar">
-      <Link className="text-link" href="/"><ArrowLeft size={16} aria-hidden="true" />EverySpend</Link>
-      <ThemeToggle />
-    </div>
-    <header className="support-hero">
-      <span className="document-eyebrow">Contact EverySpend</span>
-      <h1>A little <em>hello.</em></h1>
-      <p>A question, an idea, or something that needs fixing? We’d love to hear from you.</p>
-    </header>
-    <div className="contact-layout">
-      <ContactFormCard />
-      <aside className="contact-aside">
-        <div className="contact-email-card">
-          <h2>More of an email person?</h2>
-          <p>Our inbox is open, too.</p>
-          <a className="text-link" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
-        </div>
-        <div className="contact-help"><h2>A few details go a long way.</h2><p>For support, tell us what happened, your app version, and your device model. Please leave out account numbers, balances, and other sensitive information.</p></div>
-        <Link className="text-link" href="/privacy">Read our Privacy Policy </Link>
-      </aside>
-    </div>
-  </main><Footer /></>;
+  return (
+    <SupportShell
+      currentPath="/contact"
+      eyebrow="Contact"
+      title="Say hello."
+      description="Questions, feedback, or support requests."
+    >
+      <div className="contact-layout">
+        <ContactFormCard />
+
+        <aside className="contact-aside">
+          <div className="aside-section">
+            <span className="card-kicker">Email</span>
+            <h2>Write directly</h2>
+            <p>Reach our support inbox anytime.</p>
+            <a className="inline-email-link" href={`mailto:${CONTACT_EMAIL}`}>
+              {CONTACT_EMAIL}
+            </a>
+          </div>
+
+          <div className="aside-section">
+            <span className="card-kicker">Support Tip</span>
+            <h3>What to include</h3>
+            <p>
+              Share your app version and Android device model. Do not send account numbers or
+              balances.
+            </p>
+          </div>
+
+          <div className="aside-links">
+            <Link className="text-link" href="/delete-account">
+              Delete Account
+            </Link>
+            <Link className="text-link" href="/privacy">
+              Privacy Policy
+            </Link>
+          </div>
+        </aside>
+      </div>
+    </SupportShell>
+  );
 }

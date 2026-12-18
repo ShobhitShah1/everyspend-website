@@ -39,21 +39,7 @@ async function main() {
     }
   }
 
-  await evaluate("document.documentElement.dataset.theme='light';localStorage.setItem('everyspend-theme','light')");
-  assert.equal(await evaluate("getComputedStyle(document.body).backgroundColor"), "rgb(250, 250, 249)");
-  assert.equal(await evaluate("getComputedStyle(document.querySelector('.single-download')).backgroundColor"), "rgb(28, 28, 28)");
-  const beforeTheme = await evaluate("document.documentElement.dataset.theme");
-  await evaluate("document.querySelector('.theme-toggle').click()");
-  await new Promise((resolve) => setTimeout(resolve, 100));
-  const afterTheme = await evaluate("document.documentElement.dataset.theme");
-  assert.notEqual(beforeTheme, afterTheme);
-  assert.equal(await evaluate("localStorage.getItem('everyspend-theme')"), afterTheme);
-  await send("Page.reload");
-  await new Promise((resolve) => setTimeout(resolve, 700));
-  assert.equal(await evaluate("document.documentElement.dataset.theme"), afterTheme);
-  await evaluate("document.documentElement.dataset.theme='dark';localStorage.setItem('everyspend-theme','dark');scrollTo({top:0,behavior:'instant'})");
-  await new Promise((resolve) => setTimeout(resolve, 200));
-  assert.equal(await evaluate("getComputedStyle(document.body).backgroundColor"), "rgb(28, 28, 28)");
+  assert.equal(await evaluate("getComputedStyle(document.body).backgroundColor"), "rgb(8, 9, 10)");
   assert.equal(await evaluate("getComputedStyle(document.querySelector('.single-download')).backgroundColor"), "rgb(233, 233, 231)");
   if (process.env.QA_SCREENSHOT_DIR) {
     const shot = await send("Page.captureScreenshot", { format: "png", captureBeyondViewport: false });
@@ -91,7 +77,7 @@ async function main() {
   assert.equal(await evaluate("getComputedStyle(document.querySelector('.single-download')).transitionDuration"), "0s");
   assert.equal(await evaluate("getComputedStyle(document.querySelector('.pouch-eye')).animationName"), "none", "Reduced motion stops blinking");
   assert.equal(await evaluate("document.querySelector('.pouch-pupil').style.transform"), "translate(0px, 0px)", "Reduced motion resets gaze");
-  for (const route of ["privacy", "terms", "contact"]) {
+  for (const route of ["privacy", "terms", "contact", "delete-account"]) {
     await send("Page.navigate", { url: siteUrl + "/" + route + "/" });
     await new Promise((resolve) => setTimeout(resolve, 350));
     assert(await evaluate("!!document.querySelector('h1')"), "Missing heading on " + route);

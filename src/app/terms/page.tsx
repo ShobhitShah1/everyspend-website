@@ -1,91 +1,140 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowLeft, MessageSquareText, FileText, BadgeCheck, CircleAlert, Scale } from "lucide-react";
-import type { LucideIcon } from "lucide-react";
-import { Footer } from "@/components/Footer";
+import { SupportShell } from "@/components/SupportShell";
 import { CONTACT_EMAIL } from "@/lib/site";
+
 type TermsSection = {
   id: string;
+  tag: string;
   title: string;
   summary: string;
   points: string[];
-  icon: LucideIcon;
 };
 
 const TERMS_SECTIONS: TermsSection[] = [
   {
-    id: "use",
-    title: "Use of the App",
-    summary: "EverySpend is provided for personal finance tracking and insights.",
+    id: "license",
+    tag: "Use & Eligibility",
+    title: "Acceptance & License",
+    summary:
+      "By downloading or using EverySpend (com.holdmint), you agree to these Terms and our Privacy Policy.",
     points: [
-      "You can use EverySpend to record expenses, review analytics, and manage reminders",
-      "You agree to use the app lawfully and not misuse platform permissions",
-      "Core features are designed for individual and household finance use",
+      "You receive a personal, non-transferable license to track expenses, budgets, goals, split bills, and reminders.",
+      "You must be legally eligible in your jurisdiction and agree not to reverse-engineer, disrupt, or abuse app services or AI endpoints.",
     ],
-    icon: FileText,
   },
   {
     id: "permissions",
-    title: "Permissions and Access",
-    summary: "Sensitive permissions are optional and purpose-specific.",
+    tag: "Permissions",
+    title: "Optional Device Access",
+    summary:
+      "SMS, camera, photo library, and notification permissions are optional and controlled by you.",
     points: [
-      "SMS access is optional and used for transaction detection only",
-      "Notification permissions are used for reminders you configure",
-      "You can revoke permissions any time from device settings",
+      "SMS access is used solely for on-device transaction detection; camera/photos are used only for receipt scanning.",
+      "You can revoke any permission anytime in Android settings without losing manual tracking.",
     ],
-    icon: MessageSquareText,
   },
   {
-    id: "ownership",
-    title: "Data Ownership",
-    summary: "You retain control of the data stored in your app.",
+    id: "subscriptions",
+    tag: "Billing & Trials",
+    title: "EverySpend Pro & Google Play",
+    summary:
+      "Paid plans and free trials are processed exclusively through Google Play Billing.",
     points: [
-      "EverySpend stores data locally on-device as part of a local-first architecture",
-      "You are responsible for backup and restore decisions",
-      "Deleting the app or local data may remove stored records",
+      "Subscriptions renew automatically unless canceled at least 24 hours before the end of the current period in Google Play Store > Payments & subscriptions.",
+      "Pricing, localized taxes, and refund requests are governed by Google Play’s billing terms.",
     ],
-    icon: BadgeCheck,
   },
   {
     id: "disclaimer",
-    title: "Financial Disclaimer",
-    summary: "EverySpend supports financial tracking but is not financial advice.",
+    tag: "Disclaimers",
+    title: "AI, OCR & Financial Disclaimer",
+    summary:
+      "EverySpend is an informational tracking utility, not a licensed financial, tax, accounting, or legal advisor.",
     points: [
-      "Auto-parsed transactions should be reviewed by you before relying on them",
-      "EverySpend does not provide investment, tax, or legal advice",
-      "You remain responsible for financial decisions and compliance obligations",
+      "On-device SMS parsing, receipt OCR, currency rates, and EverySpend AI outputs may contain inaccuracies—always verify entries yourself.",
+      "You remain solely responsible for your financial decisions, tax filings, and record backups.",
     ],
-    icon: CircleAlert,
   },
   {
-    id: "liability",
-    title: "Limits of Liability",
-    summary: "We aim for reliability but cannot guarantee uninterrupted service.",
+    id: "data-termination",
+    tag: "Data & Deletion",
+    title: "Ownership, Account Deletion & Liability",
+    summary:
+      "You own the data you store in EverySpend. Deleting the app or resetting removes unbacked local records.",
     points: [
-      "Features may change, improve, or be discontinued over time",
-      "We are not liable for losses caused by device issues or third-party outages",
-      "Always maintain your own backup practices for critical records",
+      "Cloud account deletion takes 30–90 business days after email verification and does not automatically cancel active Google Play subscriptions.",
+      "To the maximum extent permitted by law, EverySpend is provided “as is” without liability for device loss, data loss, or third-party service outages.",
+      "We may update features or these terms over time; continued use after updates constitutes acceptance.",
     ],
-    icon: Scale,
   },
 ];
 
 export const metadata: Metadata = {
-  title: "Terms of Service | EverySpend",
+  title: "Terms of Service",
+  alternates: { canonical: "/terms" },
   description:
-    "EverySpend terms of service: app usage terms, optional permissions, and user responsibilities.",
+    "EverySpend (com.holdmint) Terms of Service: license, optional permissions, Google Play subscriptions, AI/OCR disclaimers, and liability.",
 };
 
-export default function DocumentPage() {
-  return <><main className="document-page">
-    <Link className="text-link" href="/"><ArrowLeft size={16} aria-hidden="true" />Back to EverySpend</Link>
-    <header><h1>Clear terms. A little peace of mind.</h1><p>These terms explain how EverySpend can be used, what to expect, and your responsibilities.</p></header>
-    <section aria-label="Terms policy">
-      {TERMS_SECTIONS.map((section) => <article key={section.id} id={section.id}>
-        <h2>{section.title}</h2><p>{section.summary}</p>
-        <ul>{section.points.map((detail) => <li key={detail}>{detail}</li>)}</ul>
-      </article>)}
-    </section>
-    <article><h2>Questions and updates</h2><p>Contact <a className="text-link" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> with questions. Updates are published on this page.</p><p>Last updated: January 12, 2026</p></article>
-  </main><Footer /></>;
+export default function TermsPage() {
+  return (
+    <SupportShell
+      currentPath="/terms"
+      eyebrow="Terms of Service"
+      title="Clear terms."
+      description="Terms governing your use of EverySpend (com.holdmint), optional permissions, Google Play subscriptions, and data ownership."
+      meta="Effective December 18, 2026"
+    >
+      <div className="privacy-layout">
+        <nav className="policy-index" aria-label="Terms sections">
+          {TERMS_SECTIONS.map((section, index) => (
+            <a key={section.id} href={`#${section.id}`}>
+              <span>{String(index + 1).padStart(2, "0")}</span>
+              <strong>{section.title}</strong>
+            </a>
+          ))}
+        </nav>
+
+        <div className="policy-content">
+          {TERMS_SECTIONS.map((section, index) => (
+            <article key={section.id} id={section.id} className="policy-section">
+              <span className="policy-tag">
+                {String(index + 1).padStart(2, "0")} · {section.tag}
+              </span>
+              <h2>{section.title}</h2>
+              <p className="policy-summary">{section.summary}</p>
+              <ul className="policy-list">
+                {section.points.map((point) => (
+                  <li key={point}>{point}</li>
+                ))}
+              </ul>
+            </article>
+          ))}
+
+          <article className="policy-closing">
+            <h2>Questions about these terms?</h2>
+            <p>
+              Reach out to{" "}
+              <a className="inline-email-link" href={`mailto:${CONTACT_EMAIL}`}>
+                {CONTACT_EMAIL}
+              </a>
+              .
+            </p>
+            <div className="note-actions">
+              <Link className="note-button" href="/contact">
+                Contact support
+              </Link>
+              <Link className="text-link" href="/privacy">
+                Privacy Policy
+              </Link>
+              <Link className="text-link" href="/delete-account">
+                Delete account
+              </Link>
+            </div>
+          </article>
+        </div>
+      </div>
+    </SupportShell>
+  );
 }

@@ -78,8 +78,8 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#fafaf9",
-  colorScheme: "light dark",
+  themeColor: "#08090A",
+  colorScheme: "dark",
 };
 
 export default function RootLayout({
@@ -88,8 +88,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
-      <head><script dangerouslySetInnerHTML={{ __html: "(function(){try{var t=localStorage.getItem('everyspend-theme');document.documentElement.dataset.theme=t==='dark'||t==='light'?t:matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}catch(e){document.documentElement.dataset.theme=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}})()" }} /></head>
+    <html lang="en" data-theme="dark">
       <body className={bodyFont.variable + " " + displayFont.variable}>
         {children}
       </body>

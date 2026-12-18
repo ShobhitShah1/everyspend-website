@@ -1,16 +1,15 @@
 import Link from "next/link";
 import { PouchMascot } from "@/components/PouchMascot";
-import { ThemeToggle } from "@/components/ThemeToggle";
 import { APP_DOWNLOAD_URL } from "@/lib/site";
 
 export function EverySpendLanding() {
   return <main className="single-page" id="main">
     <header className="single-header">
       <Link className="single-brand" href="/">Money, made lighter.</Link>
-      <nav className="single-nav" aria-label="Main navigation"><Link href="/privacy">Privacy</Link><Link href="/contact">Contact</Link><ThemeToggle /></nav>
+      <nav className="single-nav" aria-label="Main navigation"><Link href="/privacy">Privacy</Link><Link href="/contact">Contact</Link></nav>
     </header>
     <section className="single-intro" aria-labelledby="hero-title">
-      <h1 id="hero-title" aria-label="EverySpend"><span>Every</span><em>Spend</em></h1>
+      <h1 id="hero-title"><span>EverySpend</span></h1>
       <div className="intro-details">
         <p>Your spending, balances and savings. Together in one calm little place.</p>
           <a className="single-download" href={APP_DOWNLOAD_URL} target="_blank" rel="noreferrer">
