@@ -4,7 +4,23 @@ const path = require("node:path");
 const root = path.resolve(__dirname, "../out");
 const prefix = process.env.NEXT_PUBLIC_BASE_PATH || "";
 let checked = 0;
-for (const page of ["index.html", "privacy/index.html", "terms/index.html", "contact/index.html", "delete-account/index.html"]) {
+const pages = [
+  "index.html",
+  "blog/index.html",
+  "privacy/index.html",
+  "terms/index.html",
+  "contact/index.html",
+  "delete-account/index.html",
+];
+const blogDir = path.join(root, "blog");
+if (fs.existsSync(blogDir)) {
+  for (const entry of fs.readdirSync(blogDir, { withFileTypes: true })) {
+    if (entry.isDirectory() && fs.existsSync(path.join(blogDir, entry.name, "index.html"))) {
+      pages.push(`blog/${entry.name}/index.html`);
+    }
+  }
+}
+for (const page of pages) {
   const html = fs.readFileSync(path.join(root, page), "utf8");
   for (const match of html.matchAll(/(?:src|href)="(\/[^"#?]*)(?:[?#][^"]*)?"/g)) {
     const url = match[1];

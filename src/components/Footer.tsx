@@ -9,6 +9,7 @@ export function Footer() {
         </Link>
         <p>Made for the everyday.</p>
         <nav aria-label="Footer">
+          <Link href="/blog">Blog</Link>
           <Link href="/privacy">Privacy</Link>
           <Link href="/terms">Terms</Link>
           <Link href="/contact">Contact</Link>

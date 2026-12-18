@@ -46,13 +46,23 @@ export const metadata: Metadata = {
   },
   alternates: {
     canonical: "/",
+    types: {
+      "application/rss+xml": `${SITE_URL}/blog/rss.xml`,
+    },
   },
   keywords: [
     "EverySpend",
     "expense tracker",
-    "Android expense tracking",
+    "Android expense tracker",
+    "money saving app",
+    "personal finance tracker",
+    "expense tracker without bank login",
+    "private budget app android",
     "manual expense entry",
     "optional SMS import",
+    "automatic SMS expense tracker",
+    "stealth wealth and saving guides",
+    "index fund investing guides",
   ],
   openGraph: {
     type: "website",

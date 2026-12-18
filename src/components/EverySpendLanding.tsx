@@ -6,7 +6,7 @@ export function EverySpendLanding() {
   return <main className="single-page" id="main">
     <header className="single-header">
       <Link className="single-brand" href="/">Money, made lighter.</Link>
-      <nav className="single-nav" aria-label="Main navigation"><Link href="/privacy">Privacy</Link><Link href="/contact">Contact</Link></nav>
+      <nav className="single-nav" aria-label="Main navigation"><Link href="/blog">Blog</Link><Link href="/privacy">Privacy</Link><Link href="/contact">Contact</Link></nav>
     </header>
     <section className="single-intro" aria-labelledby="hero-title">
       <h1 id="hero-title"><span>EverySpend</span></h1>

@@ -2,9 +2,10 @@ import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import { Footer } from "@/components/Footer";
 
-export type SupportRoute = "/privacy" | "/terms" | "/contact" | "/delete-account";
+export type SupportRoute = "/blog" | "/privacy" | "/terms" | "/contact" | "/delete-account";
 
 const SUPPORT_NAV: { href: SupportRoute; label: string }[] = [
+  { href: "/blog", label: "Blog" },
   { href: "/privacy", label: "Privacy" },
   { href: "/terms", label: "Terms" },
   { href: "/contact", label: "Contact" },
@@ -32,9 +33,13 @@ export function SupportShell({
     <>
       <main id="main-content" className="document-page support-page">
         <div className="document-topbar">
-          <Link className="support-brand" href="/">
-            <ArrowLeft size={16} aria-hidden="true" />
-            <span>EverySpend</span>
+          <Link
+            className="support-brand support-brand-icon"
+            href="/"
+            aria-label="Back to EverySpend"
+            title="Back to EverySpend"
+          >
+            <ArrowLeft size={18} aria-hidden="true" />
           </Link>
 
           <nav className="support-nav" aria-label="Support navigation">

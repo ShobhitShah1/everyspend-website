@@ -19,8 +19,8 @@ export default function OpenGraphImage() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          backgroundColor: "#fafaf9",
-          color: "#1c1c1c",
+          backgroundColor: "#08090A",
+          color: "#F5F5F3",
           padding: "72px",
           fontFamily: "Arial, sans-serif",
         }}
@@ -29,20 +29,19 @@ export default function OpenGraphImage() {
           style={{
             display: "flex",
             alignItems: "center",
-            gap: "8px",
-            fontSize: 20,
-            color: "#1c1c1c",
+            gap: "10px",
+            fontSize: 22,
+            color: "#F5F5F3",
             alignSelf: "flex-start",
           }}
         >
           EverySpend
           <span
             style={{
-              width: 7,
-              height: 7,
-              marginTop: -14,
+              width: 8,
+              height: 8,
               borderRadius: "50%",
-              backgroundColor: "#8c9c90",
+              backgroundColor: "#8C9C90",
             }}
           />
         </div>
@@ -52,18 +51,18 @@ export default function OpenGraphImage() {
             style={{
               display: "flex",
               flexDirection: "column",
-              fontSize: 76,
-              fontWeight: 400,
+              fontSize: 74,
+              fontWeight: 600,
               lineHeight: 1.05,
-              fontFamily: "Arial, sans-serif",
+              letterSpacing: "-0.03em",
             }}
           >
             A clearer view
             <br />
             of your money.
           </div>
-          <div style={{ fontSize: 26, color: "#62625f", lineHeight: 1.35 }}>
-            An Android expense tracker with manual entry and optional on-device SMS import.
+          <div style={{ fontSize: 26, color: "#A3A3A0", lineHeight: 1.35 }}>
+            Your spending, balances and savings in one calm Android app.
           </div>
         </div>
 
@@ -71,15 +70,15 @@ export default function OpenGraphImage() {
           style={{
             display: "flex",
             justifyContent: "space-between",
-            borderTop: "1px solid #d7d5cc",
-            paddingTop: 18,
+            borderTop: "1px solid rgba(255,255,255,0.12)",
+            paddingTop: 20,
             fontSize: 18,
-            color: "#687766",
+            color: "#8C9C90",
           }}
         >
           <span>ANDROID APP</span>
           <span>MANUAL ENTRY</span>
-          <span>OPTIONAL SMS IMPORT</span>
+          <span>OPTIONAL ON-DEVICE SMS IMPORT</span>
         </div>
       </div>
     ),
