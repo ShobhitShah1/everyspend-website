@@ -16,14 +16,12 @@ type DeleteAccountFormState = {
   confirmed: boolean;
 };
 
-type SubmittedRequest = {
-  referenceId: string;
+type PreparedRequest = {
   email: string;
   name: string;
   scopeLabel: string;
   reason: string;
   details: string;
-  submittedAt: string;
 };
 
 const SCOPE_OPTIONS: SelectOption[] = [
@@ -59,25 +57,16 @@ const INITIAL_STATE: DeleteAccountFormState = {
   confirmed: false,
 };
 
-function createReferenceId() {
-  const randomDigits = Math.floor(1000 + Math.random() * 9000);
-  const year = new Date().getFullYear();
-  return `ES-DEL-${year}-${randomDigits}`;
-}
-
 export function DeleteAccountFormCard() {
   const [form, setForm] = useState<DeleteAccountFormState>(INITIAL_STATE);
-  const [isSubmitting, setIsSubmitting] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
-  const [submitted, setSubmitted] = useState<SubmittedRequest | null>(null);
+  const [prepared, setPrepared] = useState<PreparedRequest | null>(null);
 
-  const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
+  const handlePrepare = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const safeEmail = form.email.trim();
-    const safeName = form.name.trim();
-    const safeDetails = form.details.trim();
 
-    if (!safeEmail || !safeEmail.includes("@")) {
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(safeEmail)) {
       setErrorMessage("Please enter the email address associated with your EverySpend account.");
       return;
     }
@@ -88,109 +77,83 @@ export function DeleteAccountFormCard() {
     }
 
     setErrorMessage("");
-    setIsSubmitting(true);
-
-    // Simulated request flow for static Play Console account deletion page.
-    await new Promise((resolve) => setTimeout(resolve, 450));
-
-    setSubmitted({
-      referenceId: createReferenceId(),
+    setPrepared({
       email: safeEmail,
-      name: safeName,
+      name: form.name.trim(),
       scopeLabel: SCOPE_LABELS[form.scope],
       reason: form.reason || "Not specified",
-      details: safeDetails,
-      submittedAt: new Date().toLocaleDateString("en-US", {
-        year: "numeric",
-        month: "long",
-        day: "numeric",
-      }),
+      details: form.details.trim(),
     });
-    setIsSubmitting(false);
   };
 
-  const handleReset = () => {
-    setForm(INITIAL_STATE);
-    setSubmitted(null);
+  const handleEdit = () => {
+    setPrepared(null);
     setErrorMessage("");
   };
 
-  if (submitted) {
-    const mailSubject = encodeURIComponent(
-      `Account Deletion Request (${submitted.referenceId}) - EverySpend`
-    );
-    const mailBody = encodeURIComponent(
-      [
-        "Hello EverySpend Support,",
-        "",
-        "Please process my EverySpend account deletion request:",
-        `Reference ID: ${submitted.referenceId}`,
-        `Account Email: ${submitted.email}`,
-        ...(submitted.name ? [`Name: ${submitted.name}`] : []),
-        `Request Type: ${submitted.scopeLabel}`,
-        `Reason: ${submitted.reason}`,
-        ...(submitted.details ? [`Details: ${submitted.details}`] : []),
-        "",
-        "I understand that account deletion takes approximately 30–90 business days to complete.",
-      ].join("\n")
-    );
+  if (prepared) {
+    const subject = "Account Deletion Request - EverySpend";
+    const emailBody = [
+      "Hello EverySpend Support,",
+      "",
+      "Please process my EverySpend account deletion request:",
+      `Account Email: ${prepared.email}`,
+      ...(prepared.name ? [`Name: ${prepared.name}`] : []),
+      `Request Type: ${prepared.scopeLabel}`,
+      `Reason: ${prepared.reason}`,
+      ...(prepared.details ? [`Details: ${prepared.details}`] : []),
+      "",
+      "I understand that account deletion takes approximately 30–90 business days after verification.",
+    ].join("\n");
+    const mailto = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(emailBody)}`;
 
     return (
       <div className="open-form delete-confirmation" role="status" aria-live="polite">
         <div className="confirmation-status">
           <CheckCircle2 size={17} aria-hidden="true" />
-          <span>Request logged · {submitted.referenceId}</span>
+          <span>Draft prepared · Not sent</span>
         </div>
 
         <div className="contact-form-heading">
-          <h2>Request submitted.</h2>
+          <h2>Your email is ready.</h2>
           <p>
-            Logged for <strong>{submitted.email}</strong> on {submitted.submittedAt}. Deletion takes{" "}
-            <strong>30–90 business days</strong>.
+            Nothing has been sent yet. Send the prepared email from your registered account email
+            so EverySpend Support can verify your request.
           </p>
         </div>
 
         <dl className="editorial-list">
           <div className="editorial-row">
-            <dt>Reference</dt>
-            <dd>{submitted.referenceId}</dd>
-          </div>
-          <div className="editorial-row">
             <dt>Email</dt>
-            <dd>{submitted.email}</dd>
+            <dd>{prepared.email}</dd>
           </div>
           <div className="editorial-row">
             <dt>Scope</dt>
-            <dd>{submitted.scopeLabel}</dd>
+            <dd>{prepared.scopeLabel}</dd>
           </div>
           <div className="editorial-row">
-            <dt>Timeline</dt>
+            <dt>After verification</dt>
             <dd>30–90 business days</dd>
           </div>
         </dl>
 
         <div className="confirmation-next">
           <p>
-            Please also send your deletion request to{" "}
-            <a
-              className="inline-email-link"
-              href={`mailto:${CONTACT_EMAIL}?subject=${mailSubject}&body=${mailBody}`}
-            >
-              {CONTACT_EMAIL}
-            </a>{" "}
-            from your account email to verify ownership.
+            Send your request to <a className="inline-email-link" href={mailto}>{CONTACT_EMAIL}</a>.
+            If your email app does not open, copy the message below and send it manually.
           </p>
+          <label className="form-field">
+            <span className="field-label">Copy email message</span>
+            <textarea className="form-line form-line-area" rows={5} readOnly value={emailBody} />
+          </label>
           <div className="confirmation-actions">
-            <a
-              className="contact-submit"
-              href={`mailto:${CONTACT_EMAIL}?subject=${mailSubject}&body=${mailBody}`}
-            >
+            <a className="contact-submit" href={mailto}>
               <Mail size={16} aria-hidden="true" />
-              <span>Email {CONTACT_EMAIL}</span>
+              <span>Open email app</span>
             </a>
-            <button type="button" onClick={handleReset} className="ghost-action">
+            <button type="button" onClick={handleEdit} className="ghost-action">
               <RotateCcw size={14} aria-hidden="true" />
-              <span>New request</span>
+              <span>Edit request</span>
             </button>
           </div>
         </div>
@@ -203,18 +166,18 @@ export function DeleteAccountFormCard() {
       <div className="contact-form-heading">
         <h2>Request deletion</h2>
         <p>
-          Submit your email below or write to{" "}
+          Prepare a deletion email below or write directly to{" "}
           <a
             className="inline-email-link"
             href={`mailto:${CONTACT_EMAIL}?subject=Account%20Deletion%20Request%20-%20EverySpend`}
           >
             {CONTACT_EMAIL}
           </a>
-          . Takes <strong>30–90 business days</strong>.
+          . You must send the email yourself. Processing takes <strong>30–90 business days</strong> after verification.
         </p>
       </div>
 
-      <form className="editorial-form" onSubmit={handleSubmit} noValidate>
+      <form className="editorial-form" onSubmit={handlePrepare} noValidate>
         <div className="form-grid-two">
           <label className="form-field">
             <span className="field-label">Account Email</span>
@@ -225,7 +188,6 @@ export function DeleteAccountFormCard() {
               name="email"
               value={form.email}
               onChange={(e) => setForm((prev) => ({ ...prev, email: e.target.value }))}
-              disabled={isSubmitting}
               placeholder="you@email.com"
               className="form-line"
             />
@@ -241,7 +203,6 @@ export function DeleteAccountFormCard() {
               name="name"
               value={form.name}
               onChange={(e) => setForm((prev) => ({ ...prev, name: e.target.value }))}
-              disabled={isSubmitting}
               placeholder="Your name"
               className="form-line"
             />
@@ -253,7 +214,6 @@ export function DeleteAccountFormCard() {
             label="Deletion Scope"
             value={form.scope}
             options={SCOPE_OPTIONS}
-            disabled={isSubmitting}
             onChange={(value) =>
               setForm((prev) => ({ ...prev, scope: value as DeletionScope }))
             }
@@ -265,7 +225,6 @@ export function DeleteAccountFormCard() {
             value={form.reason}
             placeholder="Select a reason"
             options={REASON_OPTIONS}
-            disabled={isSubmitting}
             onChange={(value) => setForm((prev) => ({ ...prev, reason: value }))}
           />
         </div>
@@ -279,7 +238,6 @@ export function DeleteAccountFormCard() {
             rows={3}
             value={form.details}
             onChange={(e) => setForm((prev) => ({ ...prev, details: e.target.value }))}
-            disabled={isSubmitting}
             placeholder="Optional notes (please do not include bank account numbers or passwords)."
             className="form-line form-line-area"
           />
@@ -290,7 +248,6 @@ export function DeleteAccountFormCard() {
             type="checkbox"
             checked={form.confirmed}
             onChange={(e) => setForm((prev) => ({ ...prev, confirmed: e.target.checked }))}
-            disabled={isSubmitting}
             className="consent-native"
           />
           <span className={`consent-indicator ${form.confirmed ? "is-checked" : ""}`} aria-hidden="true">
@@ -308,8 +265,8 @@ export function DeleteAccountFormCard() {
           </p>
         ) : null}
 
-        <button type="submit" disabled={isSubmitting} className="contact-submit">
-          {isSubmitting ? "Submitting request..." : "Submit deletion request"}
+        <button type="submit" className="contact-submit">
+          Prepare email
         </button>
       </form>
     </div>
