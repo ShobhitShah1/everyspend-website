@@ -76,7 +76,7 @@ const PRIVACY_SECTIONS: PrivacySection[] = [
       "You control your local and cloud data at all times. EverySpend is not directed at children under 13 (or the minimum age in your region).",
     points: [
       "Local Reset: Erase all on-device data immediately via Settings > Reset EverySpend or by uninstalling the app.",
-      "Account Deletion: Submit a request on our Delete Account page or email everyspendapp@gmail.com. Verified cloud deletions complete within 30–90 business days (statutory billing/tax logs may be retained in anonymized form).",
+      "Account Deletion: Prepare an email on our Delete Account page and send it from your registered account email, or email everyspendapp@gmail.com directly. Verified cloud deletions complete within 30–90 business days (statutory billing/tax logs may be retained in anonymized form).",
       "Policy Updates: Changes are posted on this page with an updated effective date.",
     ],
   },
@@ -131,7 +131,7 @@ export default function PrivacyPage() {
               <a className="inline-email-link" href={`mailto:${CONTACT_EMAIL}`}>
                 {CONTACT_EMAIL}
               </a>{" "}
-              for privacy questions, or submit an account deletion request online.
+              for privacy questions or to request account deletion. Our Delete Account page can prepare the email for you to send.
             </p>
             <div className="note-actions">
               <Link className="note-button" href="/delete-account">
